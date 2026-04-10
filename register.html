@@ -12,16 +12,15 @@
     <style>
         html,
         body {
-            height: 100%;
-            overflow: hidden;
+            min-height: 100%;
         }
 
         .auth-wrap {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
+            padding: 40px 10px;
             margin: 0;
         }
 
@@ -48,7 +47,7 @@
             padding: 6px 0;
             margin-bottom: 10px;
             background: transparent;
-            font-size: 0.9rem;
+            font-size: 1.1rem;
         }
 
         .form-control:focus {
@@ -58,11 +57,11 @@
         }
 
         .form-label {
-            font-size: 0.6rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 2.5px;
             color: var(--accent-gold);
-            margin-bottom: 2px;
+            margin-bottom: 6px;
         }
     </style>
 </head>
@@ -71,15 +70,15 @@
 
     <!-- MAIN AUTH CONTENT -->
     <div class="auth-wrap">
-        <div class="auth-card shadow-sm text-center reveal active">
-            <!-- THEME/RTL TOGGLES (Inside Box) -->
-            <div class="auth-nav d-flex justify-content-end gap-2 mb-2" style="margin-top: -20px; margin-right: -10px;">
-                <button class="rtl-toggle-btn" style="font-size: 0.7rem; letter-spacing: 2px;">
-                    <span style="font-weight:bold;">RTL</span>
-                </button>
-                <button id="theme-toggle" class="theme-toggle-btn"><i class="bi bi-moon-fill"></i></button>
-            </div>
+        <!-- THEME/RTL TOGGLES (Outside Box) -->
+        <div class="auth-nav d-flex justify-content-end gap-2 mb-2">
+            <button class="rtl-toggle-btn" style="font-size: 0.7rem; letter-spacing: 2px;">
+                <span style="font-weight:bold;">RTL</span>
+            </button>
+            <button id="theme-toggle" class="theme-toggle-btn"><i class="bi bi-moon-fill"></i></button>
+        </div>
 
+        <div class="auth-card shadow-sm text-center reveal active">
             <a class="site-logo auth-card-logo" href="index.html">
                 <span class="logo-icon"><i class="bi bi-feather"></i></span>
                 Alexandra <span class="logo-gold">Sterling</span>
@@ -90,22 +89,27 @@
 
             <form>
                 <div class="row text-start g-3">
-                    <div class="col-6 mb-1">
-                        <label class="form-label">First Name</label>
-                        <input type="text" class="form-control" placeholder="Julianne">
+                    <div class="col-12 mb-1">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your Name">
                     </div>
-                    <div class="col-6 mb-1">
-                        <label class="form-label">Last Name</label>
-                        <input type="text" class="form-control" placeholder="Smith">
-                    </div>
+
                 </div>
                 <div class="text-start mb-1">
                     <label class="form-label">Email</label>
-                    <input type="email" class="form-control" placeholder="julianne@email.com">
+                    <input type="email" class="form-control" placeholder="Enter your Mail">
                 </div>
                 <div class="text-start mb-2">
                     <label class="form-label">Password</label>
-                    <input type="password" class="form-control" placeholder="Create password">
+                    <div class="position-relative mb-2">
+                        <input type="password" class="form-control w-100" id="regPassword" placeholder="Create password" style="padding-right: 35px;">
+                        <i class="bi bi-eye-slash" onclick="togglePasswordVisibility('regPassword', this)" style="position: absolute; right: 0; top: 5px; cursor: pointer; color: var(--text-muted); font-size: 1.1rem;"></i>
+                    </div>
+                    <label class="form-label">Confirm Password</label>
+                    <div class="position-relative mb-2">
+                        <input type="password" class="form-control w-100" id="regConfirmPassword" placeholder="Confirm password" style="padding-right: 35px;">
+                        <i class="bi bi-eye-slash" onclick="togglePasswordVisibility('regConfirmPassword', this)" style="position: absolute; right: 0; top: 5px; cursor: pointer; color: var(--text-muted); font-size: 1.1rem;"></i>
+                    </div>
                     <div class="form-check text-start mb-3">
                         <input class="form-check-input" type="checkbox" id="termsCheck" required>
                         <label class="form-check-label opacity-100" for="termsCheck" style="font-size:0.95rem;">I Agree
@@ -126,9 +130,12 @@
                         <button type="button" class="btn-social">
                             <i class="bi bi-facebook"></i> Facebook
                         </button>
+                        <button type="button" class="btn-social">
+                            <i class="bi bi-apple"></i> Apple
+                        </button>
                     </div>
 
-                    <p class="small opacity-50 mb-0 text-center">Already an artist? <a href="login.html"
+                    <p class="small  mb-0 text-center">Already an artist? <a href="login.html"
                             class="text-gold fw-bold">Log
                             In</a></p>
             </form>
@@ -140,5 +147,3 @@
 </body>
 
 </html>
-
-

@@ -153,4 +153,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 9. TOGGLE PASSWORD VISIBILITY
+    window.togglePasswordVisibility = function(inputId, icon) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+        } else {
+            input.type = "password";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+        }
+    };
 });

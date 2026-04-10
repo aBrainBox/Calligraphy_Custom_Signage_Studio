@@ -12,16 +12,15 @@
     <style>
         html,
         body {
-            height: 100%;
-            overflow: hidden;
+            min-height: 100%;
         }
 
         .auth-wrap {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
+            padding: 40px 10px;
             margin: 0;
         }
 
@@ -48,7 +47,7 @@
             padding: 8px 0;
             margin-bottom: 15px;
             background: transparent;
-            font-size: 0.95rem;
+            font-size: 1.1rem;
         }
 
         .form-control:focus {
@@ -58,11 +57,11 @@
         }
 
         .form-label {
-            font-size: 0.62rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 2.5px;
             color: var(--accent-gold);
-            margin-bottom: 3px;
+            margin-bottom: 6px;
         }
     </style>
 </head>
@@ -71,15 +70,15 @@
 
     <!-- MAIN AUTH CONTENT -->
     <div class="auth-wrap">
-        <div class="auth-card shadow-sm text-center reveal active">
-            <!-- THEME/RTL TOGGLES (Inside Box) -->
-            <div class="auth-nav d-flex justify-content-end gap-2 mb-2" style="margin-top: -20px; margin-right: -10px;">
-                <button class="rtl-toggle-btn" style="font-size: 0.7rem; letter-spacing: 2px;">
-                    <span style="font-weight:bold;">RTL</span>
-                </button>
-                <button id="theme-toggle" class="theme-toggle-btn"><i class="bi bi-moon-fill"></i></button>
-            </div>
+        <!-- THEME/RTL TOGGLES (Outside Box) -->
+        <div class="auth-nav d-flex justify-content-end gap-2 mb-2">
+            <button class="rtl-toggle-btn" style="font-size: 0.7rem; letter-spacing: 2px;">
+                <span style="font-weight:bold;">RTL</span>
+            </button>
+            <button id="theme-toggle" class="theme-toggle-btn"><i class="bi bi-moon-fill"></i></button>
+        </div>
 
+        <div class="auth-card shadow-sm text-center reveal active">
             <a class="site-logo auth-card-logo" href="index.html">
                 <span class="logo-icon"><i class="bi bi-feather"></i></span>
                 Alexandra <span class="logo-gold">Sterling</span>
@@ -91,26 +90,30 @@
             <form>
                 <div class="text-start mb-1">
                     <label class="form-label">Email</label>
-                    <input type="email" class="form-control" placeholder="julianne@email.com">
+                    <input type="email" class="form-control" placeholder="Enter your Mail">
                 </div>
                 <div class="text-start mb-2">
                     <label class="form-label">Password</label>
-                    <input type="password" class="form-control" placeholder="..........">
+                    <div class="position-relative mb-2">
+                        <input type="password" class="form-control w-100" id="loginPassword" placeholder="Enter your Password" style="padding-right: 35px;">
+                        <i class="bi bi-eye-slash" onclick="togglePasswordVisibility('loginPassword', this)" style="position: absolute; right: 0; top: 8px; cursor: pointer; color: var(--text-muted); font-size: 1.1rem;"></i>
+                    </div>
                 </div>
 
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <div
+                    class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-2 gap-md-0 mb-4 text-start">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="rememberMe">
-                        <label class="form-check-label small opacity-75" for="rememberMe"
-                            style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px;">Remember
+                        <label class="form-check-label opacity-75" for="rememberMe"
+                            style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Remember
                             Me</label>
                     </div>
-                    <a href="#" class="text-gold small"
-                        style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; text-decoration: none;">Forgot
+                    <a href="#" class="text-gold"
+                        style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; text-decoration: none;">Forgot
                         Password?</a>
                 </div>
 
-                <button type="submit" class="btn-artisanal w-100 mb-4">Enter Studio</button>
+                <button type="submit" class="btn-artisanal w-100 mb-4">Login</button>
 
                 <div class="d-flex align-items-center mb-3">
                     <hr class="flex-grow-1 opacity-25">
@@ -126,9 +129,12 @@
                     <button type="button" class="btn-social">
                         <i class="bi bi-facebook"></i> Facebook
                     </button>
+                    <button type="button" class="btn-social">
+                        <i class="bi bi-apple"></i> Apple
+                    </button>
                 </div>
 
-                <p class="small opacity-50 mb-0 ">No account? <a href="register.html" class="text-gold fw-bold">Sign
+                <p class="small  mb-0 ">No account? <a href="register.html" class="text-gold fw-bold">Sign
                         Up</a></p>
             </form>
         </div>
