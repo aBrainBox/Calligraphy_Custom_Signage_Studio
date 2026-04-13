@@ -89,6 +89,18 @@
     border-color: var(--border-soft) !important;
 }
 
+/* Close button - Gold accent */
+.btn-close {
+    filter: invert(72%) sepia(19%) saturate(880%) hue-rotate(1deg) brightness(88%) contrast(92%);
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.btn-close:hover {
+    opacity: 1;
+    filter: invert(72%) sepia(19%) saturate(880%) hue-rotate(1deg) brightness(88%) contrast(92%) brightness(1.1);
+}
+
 /* Footer dark */
 [data-theme="dark"] footer.site-footer {
     background: #110F13 !important;
@@ -235,6 +247,16 @@ body {
     font-weight: 500;
     transition: background-color 0.45s ease, color 0.45s ease;
     overflow-x: hidden;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+    opacity: 1 !important;
 }
 
 /* Headings: Cormorant Garamond — elegant, refined */
@@ -1324,8 +1346,16 @@ footer.site-footer {
     color: var(--text-main) !important;
 }
 
+[data-theme="dark"] .auth-card .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
 [data-theme="dark"] .auth-card .form-control:focus {
     color: var(--text-main) !important;
+}
+
+[data-theme="dark"] .auth-card .bi {
+    color: #fff !important;
 }
 
 .auth-card-logo {
